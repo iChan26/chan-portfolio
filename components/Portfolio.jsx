@@ -161,11 +161,11 @@ const allProjects = [
     tools: ["GoHighLevel", "html", "css", "javascript"],
   },
   {
-    title: "The Shift Method™",
-    image: "/img/Web Development/The Shift Method™.webp",
-    description: "Shift Toolkit – Web Development",
+    title: "FullFat Skincare",
+    image: "/img/Web Development/fullfatskin.webp",
+    description: "FULLFAT Grooming Co – Web Development",
     category: "Web Development",
-    viewLink: "https://theshiftteam.com/",
+    viewLink: "https://fullfatskinco.com/",
     tools: ["shopify", "Liquid", "html", "javascript"],
   },
   {
@@ -590,89 +590,100 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
         </div>
 
         {/* Grid */}
-        <AnimatePresence mode="wait">
+<AnimatePresence mode="wait">
+  <motion.div
+    key={`${activeCategory}-${currentPage}`}
+    initial="hidden"
+    animate="show"
+    exit="hidden"
+    variants={gridVariants}
+    className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-6 sm:gap-8"
+  >
+    {pageItems.map((project, index) => (
+      <motion.article
+        key={project?.id ?? `${project.title}-${index}`}
+        variants={itemVariants}
+        className="relative bg-white/4 rounded-lg overflow-hidden border border-white/6 group transition-transform duration-300 hover:scale-[1.02]"
+        role="article"
+        aria-label={project.title}
+      >
+        <div className="relative z-10 h-[250px] sm:h-[300px] md:h-[350px] overflow-hidden">
           <motion.div
-            key={`${activeCategory}-${currentPage}`}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            variants={gridVariants}
-            className="grid lg:grid-cols-3 md:grid-cols-2 sm:grid-cols-1 gap-6 sm:gap-8"
+            className="w-full h-full"
+            animate={{ y: [12, -12, 12] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: index * 0.15,
+            }}
           >
-            {pageItems.map((project, index) => (
-              <motion.article
-                key={project?.id ?? `${project.title}-${index}`}
-                variants={itemVariants}
-                className="relative bg-white/4 rounded-lg overflow-hidden border border-white/6 group transition-transform duration-300 hover:scale-[1.02]"
-                role="article"
-                aria-label={project.title}
-              >
-                <div className="relative z-10 h-[250px] sm:h-[300px] md:h-[350px]">
-                  {project.video ? (
-                    <video
-                      src={project.video}
-                      className="w-full h-full object-cover transition duration-300"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                    />
-                  ) : (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition duration-300"
-                    />
-                  )}
+            {project.video ? (
+              <video
+                src={project.video}
+                className="w-full h-full object-cover transition duration-300"
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            ) : (
+              <img
+                src={project.image}
+                alt={project.title}
+                className="w-full h-full object-cover transition duration-300"
+              />
+            )}
+          </motion.div>
 
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-opacity duration-300 z-10" />
+          <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-opacity duration-300 z-10" />
 
-                  <div
-                    className="absolute left-0 right-0 bottom-0 z-20
-                         transform translate-y-[65%] group-hover:translate-y-0
-                         transition-transform duration-300"
-                  >
-                    <div className="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-black px-3 sm:px-4 py-2 sm:py-3 font-bold text-sm sm:text-base">
-                      {project.title}
-                    </div>
+          <div
+            className="absolute left-0 right-0 bottom-0 z-20
+                 transform translate-y-[65%] group-hover:translate-y-0
+                 transition-transform duration-300"
+          >
+            <div className="bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-black px-3 sm:px-4 py-2 sm:py-3 font-bold text-sm sm:text-base">
+              {project.title}
+            </div>
 
-                    <div className="bg-[#1e1e1e] px-3 sm:px-4 pb-4 pt-3 sm:pt-4">
-                      <p className="text-white text-xs sm:text-sm mb-3 text-center">
-                        {project.description}
-                      </p>
+            <div className="bg-[#1e1e1e] px-3 sm:px-4 pb-4 pt-3 sm:pt-4">
+              <p className="text-white text-xs sm:text-sm mb-3 text-center">
+                {project.description}
+              </p>
 
-                      <div className="flex gap-2 sm:gap-3 w-full justify-center flex-wrap">
-                        {project.tools && project.tools.length > 0 && (
-                          <div className="flex-1 max-w-[120px] sm:max-w-[130px]">
-                            <div className="flex items-center justify-center gap-1 bg-black text-[10px] sm:text-xs py-1 sm:py-1.5 px-3 sm:px-4 rounded-full w-full h-8 sm:h-9 transition">
-                              {project.tools.map((tool, i) => (
-                                <span key={i} className="text-white" title={tool}>
-                                  {toolIcons[tool] ?? tool}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="flex-1 max-w-[120px] sm:max-w-[130px]">
-                          <a
-                            href={project.viewLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-center gap-1 bg-black text-white text-[10px] sm:text-xs py-1 sm:py-1.5 px-3 sm:px-4 rounded-full w-full h-8 sm:h-9 hover:bg-yellow-400 hover:text-black transition"
-                            aria-label={`View ${project.title}`}
-                          >
-                            <FaEye className="text-xs sm:text-sm" /> View
-                          </a>
-                        </div>
-                      </div>
+              <div className="flex gap-2 sm:gap-3 w-full justify-center flex-wrap">
+                {project.tools && project.tools.length > 0 && (
+                  <div className="flex-1 max-w-[120px] sm:max-w-[130px]">
+                    <div className="flex items-center justify-center gap-1 bg-black text-[10px] sm:text-xs py-1 sm:py-1.5 px-3 sm:px-4 rounded-full w-full h-8 sm:h-9 transition">
+                      {project.tools.map((tool, i) => (
+                        <span key={i} className="text-white" title={tool}>
+                          {toolIcons[tool] ?? tool}
+                        </span>
+                      ))}
                     </div>
                   </div>
+                )}
+
+                <div className="flex-1 max-w-[120px] sm:max-w-[130px]">
+                  <a
+                    href={project.viewLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1 bg-black text-white text-[10px] sm:text-xs py-1 sm:py-1.5 px-3 sm:px-4 rounded-full w-full h-8 sm:h-9 hover:bg-yellow-400 hover:text-black transition"
+                    aria-label={`View ${project.title}`}
+                  >
+                    <FaEye className="text-xs sm:text-sm" /> View
+                  </a>
                 </div>
-              </motion.article>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.article>
+    ))}
+  </motion.div>
+</AnimatePresence>
 
         {/* Empty state */}
         {filtered.length === 0 && (

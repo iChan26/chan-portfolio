@@ -55,11 +55,11 @@ export default function FeaturedSection() {
         "https://app.gohighlevel.com/v2/preview/dFp5wWMfb2kkwa1xxKO4#col-6u7nxbS48p",
     },
     {
-      image: "/img/Web Development/The Shift Method™.webp",
-      title: "The Shift Method™",
-      description: "Shift Toolkit – Web Development",
+      image: "/img/Web Development/fullfatskin.webp",
+      title: "FullFat Skincare",
+      description: "FULLFAT Grooming Co – Web Development",
       tools: ["/svg/Shopify.svg", "/svg/liquid.svg"],
-      viewLink: "https://theshiftteam.com/",
+      viewLink: "https://fullfatskinco.com/",
     },
   ];
 
