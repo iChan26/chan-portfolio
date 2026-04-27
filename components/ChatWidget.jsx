@@ -264,7 +264,7 @@ export default function ChatWidget() {
                     onKeyDown={(e) => e.key === "Enter" && sendMessage()}
                     placeholder={isTyping ? "Bot is typing..." : "Type a message..."}
                     disabled={isTyping}
-                    className="w-full text-sm px-3 py-2 pr-10 rounded-full border border-gray-300 focus:outline-none disabled:opacity-50"
+                    className="w-full text-sm text-black px-3 py-2 pr-10 rounded-full border border-gray-300 focus:outline-none disabled:opacity-50"
                   />
                   <button
                     onClick={sendMessage}
