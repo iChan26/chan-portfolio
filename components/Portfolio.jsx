@@ -232,6 +232,22 @@ const allProjects = [
     viewLink: "/img/Digital Marketing/Dental Billing Poster 1.webp",
     tools: ["canva", "photoshop"],
   },
+   {
+    title: "Rico Rico",
+    image: "/img/Web Development/ricorico.webp",
+    description: "Authentic Mexican Dried Peppers & Chile Powders",
+    category: "Web Development",
+    viewLink: "https://shopricorico.com/",
+    tools: ["shopify", "Liquid", "html", "javascript"],
+  },
+  {
+    title: "Live Optimal",
+    image: "/img/Web Development/liveoptimal.webp",
+    description: "Research-use-only laboratory compounds for analytical purposes",
+    category: "Web Development",
+    viewLink: "https://live-optimal.com/",
+    tools: ["shopify", "Liquid", "html", "javascript"],
+  },
   {
     title: "Brad's Services",
     video: "/vid/Digital Marketing/SING LIKE NEVER BEFORE – TRANSFORM YOUR VOICE!.webm",

@@ -40,19 +40,19 @@ const shine = keyframes`
 export default function FeaturedSection() {
   const cards = [
     {
-      image: "/img/Web Development/Redeemer Hospice.webp",
-      title: "Reedemer Hospice",
-      description: "Reedemer Hospice – Web Development",
-      tools: ["/svg/wordpress.svg", "/svg/Elementor.svg"],
-      viewLink: "https://redeemerhospice.com/",
+      image: "/img/Web Development/ricorico.webp",
+      title: "Rico Rico",
+      description: "Authentic Mexican Dried Peppers & Chile Powders",
+      tools: ["/svg/Shopify.svg", "/svg/liquid.svg"],
+      viewLink: "https://shopricorico.com/",
     },
     {
-      image: "/img/Web Development/WeBuilt.webp",
-      title: "WeBuilt AI Agents",
-      description: "Deploy AI Agents – Frontend/Web Design",
-      tools: ["/svg/gohighlevel.svg", "/svg/html.svg"],
+      image: "/img/Web Development/liveoptimal.webp",
+      title: "Live Optimal",
+      description: "Research-use-only laboratory compounds for analytical purposes",
+      tools: ["/svg/Shopify.svg", "/svg/liquid.svg"],
       viewLink:
-        "https://app.gohighlevel.com/v2/preview/dFp5wWMfb2kkwa1xxKO4#col-6u7nxbS48p",
+        "https://live-optimal.com/",
     },
     {
       image: "/img/Web Development/fullfatskin.webp",

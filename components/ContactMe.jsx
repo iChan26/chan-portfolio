@@ -42,7 +42,7 @@ const ContactMe = () => {
           </button>
         </div>
         <p className="text-sm sm:text-base break-words">
-          +63 921 044 8930
+          +63 992 670 4874
         </p>
       </div>
 
