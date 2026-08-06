@@ -6,9 +6,9 @@ export default function About() {
   const { ref, inView } = useInView({ threshold: 0.3, triggerOnce: true });
 
   const stats = [
-    { value: 5, label: "Years\nexperience" },
+    { value: 3, label: "Years\nexperience" },
     { value: 12, label: "Completed\nproject" },
-    { value: 12, label: "Companies\nworked" },
+    { value: 7, label: "Companies\nworked" },
   ];
 
   return (
