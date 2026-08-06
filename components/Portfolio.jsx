@@ -50,6 +50,23 @@ const toolIcons = {
   wordpress: <SiWordpress className="text-lg" title="WordPress" />,
   shopify: <SiShopify className="text-lg" title="Shopify" />,
   woocommerce: <SiWoocommerce className="text-lg" title="WooCommerce" />,
+  lovable: (
+    <span title="Lovable">
+      <svg
+        viewBox="0 0 24 24"
+        className="w-5 h-5"
+        fill="currentColor"
+        fillRule="evenodd"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          clipRule="evenodd"
+          d="M7.082 0c3.91 0 7.081 3.179 7.081 7.1v2.7h2.357c3.91 0 7.082 3.178 7.082 7.1 0 3.923-3.17 7.1-7.082 7.1H0V7.1C0 3.18 3.17 0 7.082 0z"
+        />
+      </svg>
+    </span>
+  ),
   divi: (
     <span title="Divi">
       <img
@@ -150,7 +167,7 @@ const allProjects = [
     description: "Reedemer Hospice – Web Development",
     category: "Web Development",
     viewLink: "https://redeemerhospice.com/",
-    tools: ["wordpress", "elementor", "html", "javascript"],
+    tools: ["lovable", "react", "tailwind"],
   },
   {
     title: "WeBuilt AI Agents",
@@ -190,7 +207,7 @@ const allProjects = [
     description: "Medical equipment Informational Site - Web Development",
     category: "Web Development",
     viewLink: "https://borderdme.com/",
-    tools: ["wordpress", "elementor", "html", "javascript"],
+    tools: ["lovable", "react", "tailwind"],
   },
   {
     title: "Blue Sky Company SEO Performance",
