@@ -313,9 +313,9 @@ const allProjects = [
     tools: ["canva"],
   },
   {
-    title: "Zen Diamond - Luxury",
+    title: "Zen Diamond - US",
     image: "/img/Web Development/zen-diamond.webp",
-    description: "Zen Diamond – Web Development",
+    description: "Luxury and Jewelry Store",
     category: "Web Development",
     viewLink: "https://us.zendiamond.com/",
     tools: ["shopify", "Liquid", "html", "javascript"],
@@ -385,7 +385,7 @@ const allProjects = [
     tools: ["photoshop", "canva"],
   },
   {
-    title: "Border Store - Medical Equipment",
+    title: "Border Sleep - Medical Equipment",
     image: "/img/Web Development/Border Store.webp",
     description: "Medical Equipment Store – Web Development",
     category: "Web Development",
