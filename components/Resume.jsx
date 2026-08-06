@@ -124,16 +124,16 @@ const Resume = () => {
     year: "2022",
   },
   {
+    image: "/img/Experience/penguinpr.webp",
+    role: "Web Developer and Graphics Designer",
+    company: "Penguin PR - Marketing Agency (Remote from U.S)",
+    year: "2022",
+  },
+  {
     image: "/img/Experience/gcmlogo.webp",
     role: "Graphic Designer",
     company: "GCM Church Oroquieta (Local From Philippines)",
     year: "2022",
-  },
-  {
-    image: "/img/Experience/penguinpr.webp",
-    role: "Web Developer and Graphics Designer",
-    company: "Penguin PR - Marketing Agency (Remote from U.S)",
-    year: "2021",
   },
   {
     image: "/img/Experience/dure&dunelogo.webp",
