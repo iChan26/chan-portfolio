@@ -30,12 +30,108 @@ export default function About() {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              className="w-80 h-80 sm:w-96 sm:h-96"
+              className="relative isolate w-[70%] max-w-xs sm:max-w-sm mt-[50px] md:max-w-md lg:max-w-lg aspect-[4/5]"
+              style={{ willChange: "transform" }}
             >
+              {/* Inverted triangle card - matched to Hero profile/card footprint */}
+              <motion.div
+                aria-hidden="true"
+                className="absolute z-0"
+                style={{
+                  left: "2%",
+                  right: "2%",
+                  top: "17%",
+                  bottom: "2%",
+                  clipPath: "polygon(5% 0%, 95% 0%, 50% 100%)",
+                  background:
+                    "linear-gradient(145deg, #fde047 0%, #facc15 50%, #f59e0b 100%)",
+                  filter:
+                    "drop-shadow(0 0 10px rgba(250, 204, 21, 0.34)) drop-shadow(0 0 22px rgba(251, 191, 36, 0.22))",
+                }}
+              >
+                <div
+                  className="absolute"
+                  style={{
+                    inset: "2.6%",
+                    clipPath: "polygon(5% 0%, 95% 0%, 50% 100%)",
+                    background:
+                      "linear-gradient(145deg, #191814 0%, #12110f 52%, #0d0c0c 100%)",
+                  }}
+                />
+              </motion.div>
+
+              {/* Neon card line and single glowing segment circulating around the triangle */}
+              <svg
+                aria-hidden="true"
+                className="absolute z-[15] pointer-events-none overflow-visible"
+                style={{
+                  left: "2%",
+                  right: "2%",
+                  top: "17%",
+                  bottom: "2%",
+                  width: "96%",
+                  height: "81%",
+                }}
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+              >
+                <polygon
+                  points="5,0 95,0 50,100"
+                  pathLength={100}
+                  fill="none"
+                  stroke="#FFD700"
+                  strokeWidth="1.25"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                  style={{
+                    filter:
+                      "drop-shadow(0 0 3px rgba(255, 247, 178, 0.9)) drop-shadow(0 0 9px rgba(255, 215, 0, 0.72))",
+                    opacity: 0.8,
+                  }}
+                />
+                <motion.polygon
+                  points="5,0 95,0 50,100"
+                  pathLength={100}
+                  fill="none"
+                  stroke="#FFD700"
+                  strokeWidth="2.25"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray="12 88"
+                  vectorEffect="non-scaling-stroke"
+                  style={{
+                    filter:
+                      "drop-shadow(0 0 3px rgba(255, 247, 178, 1)) drop-shadow(0 0 8px rgba(255, 215, 0, 1)) drop-shadow(0 0 16px rgba(255, 193, 7, 0.9)) drop-shadow(0 0 26px rgba(245, 158, 11, 0.62))",
+                  }}
+                  animate={{ strokeDashoffset: [0, -100] }}
+                  transition={{
+                    duration: 3.4,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                />
+              </svg>
+
               <img
                 src="/img/about-profile.webp"
                 alt="About Profile"
-                className="w-full h-full object-contain pointer-events-none"
+                className="relative z-10 w-full h-full object-cover pointer-events-none"
+                style={{
+                  clipPath: "polygon(9% 18.5%, 91% 18.5%, 50% 96%)",
+                }}
+              />
+
+              {/* Head layer stays outside/above the triangle while the body remains clipped inside */}
+              <img
+                src="/img/about-profile.webp"
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 z-20 w-full h-full object-cover pointer-events-none select-none"
+                draggable="false"
+                style={{
+                  clipPath:
+                    "polygon(28% 0%, 76% 0%, 76% 30%, 73% 38%, 68% 46%, 62% 51%, 42% 51%, 36% 46%, 31% 38%, 28% 30%)",
+                }}
               />
             </motion.div>
           </div>
@@ -83,17 +179,115 @@ export default function About() {
         </div>
 
         {/* Desktop Image (Hidden on Mobile) */}
-        <motion.div
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:block w-56 h-60 sm:w-72 sm:h-80 md:w-80 md:h-96 lg:w-[40rem] lg:h-[40rem]"
-        >
-          <img
-            src="/img/about-profile.webp"
-            alt="About Profile"
-            className="w-full h-full object-contain pointer-events-none"
-          />
-        </motion.div>
+        <div className="hidden md:flex flex-1 justify-center items-center">
+          <motion.div
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="relative isolate w-[70%] max-w-xs sm:max-w-sm mt-[50px] md:max-w-md lg:max-w-lg aspect-[4/5]"
+            style={{ willChange: "transform" }}
+          >
+            {/* Inverted triangle card - matched to Hero profile/card footprint */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute z-0"
+              style={{
+                left: "2%",
+                right: "2%",
+                top: "17%",
+                bottom: "2%",
+                clipPath: "polygon(5% 0%, 95% 0%, 50% 100%)",
+                background:
+                  "linear-gradient(145deg, #fde047 0%, #facc15 50%, #f59e0b 100%)",
+                filter:
+                  "drop-shadow(0 0 10px rgba(250, 204, 21, 0.34)) drop-shadow(0 0 22px rgba(251, 191, 36, 0.22))",
+              }}
+            >
+              <div
+                className="absolute"
+                style={{
+                  inset: "2.6%",
+                  clipPath: "polygon(5% 0%, 95% 0%, 50% 100%)",
+                  background:
+                    "linear-gradient(145deg, #191814 0%, #12110f 52%, #0d0c0c 100%)",
+                }}
+              />
+            </motion.div>
+
+            {/* Neon card line and single glowing segment circulating around the triangle */}
+            <svg
+              aria-hidden="true"
+              className="absolute z-[15] pointer-events-none overflow-visible"
+              style={{
+                left: "2%",
+                right: "2%",
+                top: "17%",
+                bottom: "2%",
+                width: "96%",
+                height: "81%",
+              }}
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              <polygon
+                points="5,0 95,0 50,100"
+                pathLength={100}
+                fill="none"
+                stroke="#FFD700"
+                strokeWidth="1.25"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                style={{
+                  filter:
+                    "drop-shadow(0 0 3px rgba(255, 247, 178, 0.9)) drop-shadow(0 0 9px rgba(255, 215, 0, 0.72))",
+                  opacity: 0.8,
+                }}
+              />
+              <motion.polygon
+                points="5,0 95,0 50,100"
+                pathLength={100}
+                fill="none"
+                stroke="#FFD700"
+                strokeWidth="2.25"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray="12 88"
+                vectorEffect="non-scaling-stroke"
+                style={{
+                  filter:
+                    "drop-shadow(0 0 3px rgba(255, 247, 178, 1)) drop-shadow(0 0 8px rgba(255, 215, 0, 1)) drop-shadow(0 0 16px rgba(255, 193, 7, 0.9)) drop-shadow(0 0 26px rgba(245, 158, 11, 0.62))",
+                }}
+                animate={{ strokeDashoffset: [0, -100] }}
+                transition={{
+                  duration: 3.4,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+            </svg>
+
+            <img
+              src="/img/about-profile.webp"
+              alt="About Profile"
+              className="relative z-10 w-full h-full object-cover pointer-events-none"
+              style={{
+                clipPath: "polygon(9% 18.5%, 91% 18.5%, 50% 96%)",
+              }}
+            />
+
+            {/* Head layer stays outside/above the triangle while the body remains clipped inside */}
+            <img
+              src="/img/about-profile.webp"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 z-20 w-full h-full object-cover pointer-events-none select-none"
+              draggable="false"
+              style={{
+                clipPath:
+                  "polygon(28% 0%, 76% 0%, 76% 30%, 73% 38%, 68% 46%, 62% 51%, 42% 51%, 36% 46%, 31% 38%, 28% 30%)",
+              }}
+            />
+          </motion.div>
+        </div>
       </motion.div>
     </section>
   );

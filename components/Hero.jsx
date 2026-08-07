@@ -109,7 +109,7 @@ export default function Hero() {
 
     {/* CV Button */}
 <motion.a
-  href="https://drive.google.com/file/d/15WhkuHUnDB-qs1pqEgs2nX42tCe1DVDm/view?usp=sharing"
+  href="https://drive.google.com/file/d/16sByoSIWRqaqMw4GAs__oP-arxPyYwwj/view?usp=sharing"
   target="_blank"
   rel="noopener noreferrer"
   className="cursor-hover shine-hover relative group mt-8 w-[160px] h-[48px] inline-block rounded-full overflow-hidden bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 shadow-lg text-[#211c1c] font-semibold transition-shadow duration-300"
@@ -138,14 +138,114 @@ export default function Hero() {
   transition={{ delay: 0.5 }}
 >
   <motion.div
-    animate={{ y: [0, -10, 0] }}
-    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-    className="relative w-[70%] max-w-xs sm:max-w-sm mt-[50px] md:max-w-md lg:max-w-lg aspect-[3/4]"
+    animate={{
+      y: [0, -10, 0],
+    }}
+    transition={{
+      y: { duration: 3.2, repeat: Infinity, ease: "easeInOut" },
+    }}
+    className="relative isolate w-[70%] max-w-xs sm:max-w-sm mt-[50px] md:max-w-md lg:max-w-lg aspect-[4/5]"
+    style={{ willChange: "transform" }}
   >
+    {/* Animated hex/shield background */}
+    <motion.div
+      aria-hidden="true"
+      className="absolute z-0"
+      style={{
+        left: "2%",
+        right: "2%",
+        top: "17%",
+        bottom: "2%",
+        clipPath:
+          "polygon(50% 0%, 95% 24%, 95% 75%, 50% 100%, 5% 75%, 5% 24%)",
+        background:
+          "linear-gradient(145deg, #fde047 0%, #facc15 50%, #f59e0b 100%)",
+        filter:
+          "drop-shadow(0 0 10px rgba(250, 204, 21, 0.28)) drop-shadow(0 0 20px rgba(251, 191, 36, 0.16))",
+      }}
+    >
+      {/* Inner face keeps the bright outer hex visible like a frame */}
+      <div
+        className="absolute"
+        style={{
+          inset: "2.6%",
+          clipPath:
+            "polygon(50% 0%, 95% 24%, 95% 75%, 50% 100%, 5% 75%, 5% 24%)",
+          background:
+            "linear-gradient(145deg, rgba(254, 240, 138, 0.94) 0%, rgba(250, 204, 21, 0.82) 48%, rgba(245, 158, 11, 0.88) 100%)",
+        }}
+      />
+
+      {/* Subtle inner geometry from the reference badge */}
+      <div
+        className="absolute opacity-30"
+        style={{
+          inset: "11%",
+          clipPath:
+            "polygon(50% 0%, 95% 24%, 95% 75%, 50% 100%, 5% 75%, 5% 24%)",
+          background:
+            "linear-gradient(145deg, rgba(255,255,255,0.24), rgba(250,204,21,0.06))",
+        }}
+      />
+    </motion.div>
+
+    {/* Single glowing line continuously travels around the shield border */}
+    <svg
+      aria-hidden="true"
+      className="absolute z-[15] pointer-events-none overflow-visible"
+      style={{
+        left: "2%",
+        right: "2%",
+        top: "17%",
+        bottom: "2%",
+        width: "96%",
+        height: "81%",
+      }}
+      viewBox="0 0 100 100"
+      preserveAspectRatio="none"
+    >
+      <motion.polygon
+        points="50,0 95,24 95,75 50,100 5,75 5,24"
+        pathLength={100}
+        fill="none"
+        stroke="#FFD700"
+        strokeWidth="2.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="12 88"
+        vectorEffect="non-scaling-stroke"
+        style={{
+          filter:
+            "drop-shadow(0 0 3px rgba(255, 247, 178, 1)) drop-shadow(0 0 8px rgba(255, 215, 0, 1)) drop-shadow(0 0 16px rgba(255, 193, 7, 0.9)) drop-shadow(0 0 26px rgba(245, 158, 11, 0.62))",
+        }}
+        animate={{ strokeDashoffset: [0, -100] }}
+        transition={{
+          duration: 3.4,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
+    </svg>
+
     <img
       src="/img/profile-logo2.webp"
       alt="Christian"
-      className="relative z-10 w-full h-full object-cover rounded-md pointer-events-none"
+      className="relative z-10 w-full h-full object-contain pointer-events-none select-none"
+      draggable="false"
+      style={{
+        clipPath:
+          "polygon(50% 18.5%, 91% 38%, 91% 76%, 50% 96%, 9% 76%, 9% 38%)",
+      }}
+    />
+
+    {/* Head layer stays outside/above the shield while the body remains clipped inside */}
+    <img
+      src="/img/profile-logo2.webp"
+      alt=""
+      aria-hidden="true"
+      className="absolute inset-0 z-20 w-full h-full object-contain pointer-events-none select-none"
+      draggable="false"
+      style={{ clipPath: "inset(0 23% 55% 23%)" }}
     />
   </motion.div>
 </motion.div>
