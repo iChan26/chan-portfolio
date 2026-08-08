@@ -1,9 +1,85 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FaFacebookF, FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
-import { Typewriter } from "react-simple-typewriter";
+import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 
+const TYPEWRITER_WORDS = [
+  " Web Development",
+  " Web Design",
+  " Basic SEO",
+  " Graphic Design",
+  " Full Stack Web Development",
+];
+const HASH_CHARACTERS = "#@$%&*+=?/\\<>[]{}01";
 
 export default function Hero() {
+  const [typewriterIndex, setTypewriterIndex] = useState(0);
+  const [typewriterText, setTypewriterText] = useState("");
+  const [isTypewriterGlitching, setIsTypewriterGlitching] = useState(true);
+
+  useEffect(() => {
+    const currentRole = TYPEWRITER_WORDS[typewriterIndex].trim();
+    const currentWords = currentRole.split(" ");
+    let revealedWordCount = 0;
+    let revealInterval;
+    let nextRoleTimeout;
+
+    const scrambleUnrevealedWords = () => {
+      const scrambledRole = currentWords
+        .map((word, index) => {
+          if (index < revealedWordCount) return word;
+
+          return word
+            .split("")
+            .map(
+              () =>
+                HASH_CHARACTERS[
+                  Math.floor(Math.random() * HASH_CHARACTERS.length)
+                ]
+            )
+            .join("");
+        })
+        .join(" ");
+
+      setTypewriterText(` ${scrambledRole}`);
+    };
+
+    setIsTypewriterGlitching(true);
+    scrambleUnrevealedWords();
+
+    const scrambleInterval = setInterval(scrambleUnrevealedWords, 45);
+
+    const revealTimeout = setTimeout(() => {
+      revealedWordCount = 1;
+      scrambleUnrevealedWords();
+
+      revealInterval = setInterval(() => {
+        revealedWordCount += 1;
+        scrambleUnrevealedWords();
+
+        if (revealedWordCount >= currentWords.length) {
+          clearInterval(revealInterval);
+          clearInterval(scrambleInterval);
+          setTypewriterText(` ${currentRole}`);
+          setIsTypewriterGlitching(false);
+
+          nextRoleTimeout = setTimeout(() => {
+            setTypewriterIndex(
+              (previousIndex) =>
+                (previousIndex + 1) % TYPEWRITER_WORDS.length
+            );
+          }, 1500);
+        }
+      }, 300);
+    }, 500);
+
+    return () => {
+      clearTimeout(revealTimeout);
+      clearTimeout(nextRoleTimeout);
+      clearInterval(revealInterval);
+      clearInterval(scrambleInterval);
+    };
+  }, [typewriterIndex]);
+
   return (
    <section
   id="hero"
@@ -52,22 +128,46 @@ export default function Hero() {
         transition={{ delay: 0.4, duration: 0.8 }}
       >
         And I do
-        <span className="text-yellow-400 font-extrabold neon-text block sm:inline">
-          <Typewriter
-            words={[
-              " Web Development",
-              " Web Design",
-              " Graphic Design",
-              " Basic SEO",
-              " Full Stack Web Development",
-            ]}
-            loop
-            cursor
-            cursorStyle="|"
-            typeSpeed={80}
-            deleteSpeed={50}
-            delaySpeed={1500}
-          />
+        <span className="text-yellow-400 font-extrabold neon-text block sm:inline sm:ml-2">
+          <motion.span
+            className="inline-block"
+            aria-label={TYPEWRITER_WORDS[typewriterIndex].trim()}
+            animate={
+              isTypewriterGlitching
+                ? {
+                    x: [0, -1.5, 1.5, -0.5, 0],
+                    skewX: [0, -2, 1.5, 0],
+                    opacity: [0.72, 1, 0.82, 1],
+                    textShadow: [
+                      "0 0 5px rgba(250, 204, 21, 0.75)",
+                      "-2px 0 7px rgba(250, 204, 21, 0.95), 2px 0 6px rgba(34, 211, 238, 0.65)",
+                      "2px 0 7px rgba(250, 204, 21, 0.9), -2px 0 6px rgba(244, 63, 94, 0.55)",
+                      "0 0 7px rgba(250, 204, 21, 0.9)",
+                    ],
+                  }
+                : {
+                    x: 0,
+                    skewX: 0,
+                    opacity: 1,
+                    textShadow:
+                      "0 0 7px rgba(250, 204, 21, 0.8), 0 0 14px rgba(245, 158, 11, 0.4)",
+                  }
+            }
+            transition={
+              isTypewriterGlitching
+                ? { duration: 0.14, repeat: Infinity, ease: "linear" }
+                : { duration: 0.2, ease: "easeOut" }
+            }
+          >
+            <span aria-hidden="true">{typewriterText}</span>
+          </motion.span>
+          <motion.span
+            aria-hidden="true"
+            animate={{ opacity: [1, 0, 1] }}
+            transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+          >
+            |
+          </motion.span>
         </span>
       </motion.h2>
 
@@ -88,8 +188,8 @@ export default function Hero() {
         transition={{ delay: 0.8 }}
       >
         {[
-          { Icon: FaFacebookF, link: "https://www.facebook.com/chan092600" },
-          { Icon: FaInstagram, link: "https://www.instagram.com/_e.chan/" },
+          { Icon: FaWhatsapp, link: "https://wa.me/639210448930" },
+          { Icon: FaEnvelope, link: "mailto:penaleschristian45@gmail.com" },
           { Icon: FaLinkedin, link: "https://www.linkedin.com/in/christian-penales-35aa98346" },
           { Icon: FaGithub, link: "https://github.com/iChan26" },
         ].map(({ Icon, link }, idx) => (
@@ -109,7 +209,7 @@ export default function Hero() {
 
     {/* CV Button */}
 <motion.a
-  href="https://drive.google.com/file/d/16sByoSIWRqaqMw4GAs__oP-arxPyYwwj/view?usp=sharing"
+  href="https://drive.google.com/file/d/19Mey9blX3B9R_iKrcCc9J8fZzjDvAmUQ/view?usp=sharing"
   target="_blank"
   rel="noopener noreferrer"
   className="cursor-hover shine-hover relative group mt-8 w-[160px] h-[48px] inline-block rounded-full overflow-hidden bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 shadow-lg text-[#211c1c] font-semibold transition-shadow duration-300"

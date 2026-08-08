@@ -4,6 +4,12 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function Loader({ onFinish }) {
   const [progress, setProgress] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+  const subtitleText = "WEB & WEBSITE SPECIALIST";
+  const hashCharacters = "#@$%&*+=?/\\<>[]{}01";
+  const [glitchSubtitle, setGlitchSubtitle] = useState(
+    subtitleText.replace(/[^\s]/g, "#")
+  );
+  const [isSubtitleGlitching, setIsSubtitleGlitching] = useState(true);
   const statusText = "Initializing Portfolio...";
 
   useEffect(() => {
@@ -35,6 +41,41 @@ export default function Loader({ onFinish }) {
       return () => clearTimeout(timeout);
     }
   }, [isVisible, progress, onFinish]);
+
+  useEffect(() => {
+    // Glitchy hash scramble animation with a simultaneous final reveal
+    let scrambleInterval;
+    let revealTimeout;
+
+    const startTimeout = setTimeout(() => {
+      scrambleInterval = setInterval(() => {
+        const scrambledText = subtitleText
+          .split("")
+          .map((character) => {
+            if (character === " ") return " ";
+
+            return hashCharacters[
+              Math.floor(Math.random() * hashCharacters.length)
+            ];
+          })
+          .join("");
+
+        setGlitchSubtitle(scrambledText);
+      }, 42);
+
+      revealTimeout = setTimeout(() => {
+        clearInterval(scrambleInterval);
+        setGlitchSubtitle(subtitleText);
+        setIsSubtitleGlitching(false);
+      }, 1050);
+    }, 400);
+
+    return () => {
+      clearTimeout(startTimeout);
+      clearTimeout(revealTimeout);
+      clearInterval(scrambleInterval);
+    };
+  }, []);
 
   return (
     <AnimatePresence>
@@ -73,12 +114,51 @@ export default function Loader({ onFinish }) {
 
         {/* Subtitle */}
         <motion.p
-          className="mt-4 tracking-widest"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 1, 0.9, 1] }}
-          transition={{ duration: 2, delay: 0.4 }}
+          className="mt-4 tracking-widest font-medium"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={
+            isSubtitleGlitching
+              ? {
+                  opacity: [0.35, 1, 0.65, 1],
+                  x: [0, -2, 2, -1, 0],
+                  skewX: [0, -4, 3, -2, 0],
+                  textShadow: [
+                    "0 0 4px rgba(255, 215, 0, 0.55)",
+                    "-2px 0 8px rgba(255, 196, 0, 0.95), 2px 0 10px rgba(255, 225, 72, 0.85)",
+                    "2px 0 7px rgba(255, 179, 0, 0.9), -2px 0 9px rgba(255, 235, 110, 0.9)",
+                    "0 0 8px rgba(255, 205, 0, 0.8)",
+                  ],
+                }
+              : {
+                  opacity: 1,
+                  x: 0,
+                  skewX: 0,
+                  scale: [0.98, 1.025, 1],
+                  textShadow: [
+                    "0 0 4px rgba(255, 225, 100, 0.9), 0 0 10px rgba(255, 193, 7, 0.75)",
+                    "0 0 7px rgba(255, 235, 140, 1), 0 0 16px rgba(255, 193, 7, 0.95), 0 0 26px rgba(255, 160, 0, 0.55)",
+                    "0 0 5px rgba(255, 225, 100, 0.95), 0 0 12px rgba(255, 193, 7, 0.8), 0 0 20px rgba(255, 160, 0, 0.4)",
+                  ],
+                }
+          }
+          transition={
+            isSubtitleGlitching
+              ? { duration: 0.14, repeat: Infinity, ease: "linear" }
+              : { duration: 0.22, ease: "easeOut" }
+          }
+          aria-label={subtitleText}
         >
-          WEB DEVELOPER & GRAPHICS DESIGNER
+          <span
+            aria-hidden="true"
+            className="inline-block"
+            style={{
+              color: "#fff8d6",
+              WebkitTextStroke: "0.65px #ffd21f",
+              paintOrder: "stroke fill",
+            }}
+          >
+            {glitchSubtitle}
+          </span>
         </motion.p>
 
         {/* Progress Bar */}

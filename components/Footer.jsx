@@ -1,6 +1,32 @@
 import React from 'react';
-import { FaFacebookF, FaInstagram, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
 import Link from 'next/link';
+
+const coinVariants = {
+  rest: {
+    rotateY: 0,
+    scale: 1,
+    color: '#d1d5db',
+    borderColor: '#374151',
+    boxShadow: '0 0 0 rgba(250, 204, 21, 0)',
+  },
+  hover: {
+    rotateY: 360,
+    scale: 1.08,
+    color: '#facc15',
+    borderColor: '#facc15',
+    boxShadow: '0 0 20px rgba(250, 204, 21, 0.8)',
+  },
+};
+
+const coinTransition = {
+  rotateY: { duration: 0.7, ease: [0.22, 0.61, 0.36, 1] },
+  scale: { duration: 0.7, ease: 'easeInOut' },
+  color: { duration: 0.16, delay: 0.38 },
+  borderColor: { duration: 0.16, delay: 0.38 },
+  boxShadow: { duration: 0.22, delay: 0.34 },
+};
 
 const Footer = () => {
   return (
@@ -69,38 +95,90 @@ const Footer = () => {
         Connect
       </h4>
       <div className="flex gap-5 text-xl">
-        <a
-          href="https://www.facebook.com/chan092600"
+        <motion.a
+          href="https://wa.me/639210448930"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-yellow-400 transition-colors duration-200"
+          aria-label="WhatsApp"
+          className="flex h-10 w-10 items-center justify-center"
+          style={{ perspective: 800 }}
+          initial="rest"
+          animate="rest"
+          whileHover="hover"
+          whileTap="hover"
         >
-          <FaFacebookF />
-        </a>
-        <a
-          href="https://www.instagram.com/_e.chan/"
+          <motion.span
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 text-gray-300 bg-black/20"
+            style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
+            variants={coinVariants}
+            transition={coinTransition}
+          >
+            <FaWhatsapp />
+          </motion.span>
+        </motion.a>
+        <motion.a
+          href="mailto:penaleschristian45@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-yellow-400 transition-colors duration-200"
+          aria-label="Gmail"
+          className="flex h-10 w-10 items-center justify-center"
+          style={{ perspective: 800 }}
+          initial="rest"
+          animate="rest"
+          whileHover="hover"
+          whileTap="hover"
         >
-          <FaInstagram />
-        </a>
-        <a
+          <motion.span
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 text-gray-300 bg-black/20"
+            style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
+            variants={coinVariants}
+            transition={coinTransition}
+          >
+            <FaEnvelope />
+          </motion.span>
+        </motion.a>
+        <motion.a
           href="https://www.linkedin.com/in/christian-penales-35aa98346"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-yellow-400 transition-colors duration-200"
+          aria-label="LinkedIn"
+          className="flex h-10 w-10 items-center justify-center"
+          style={{ perspective: 800 }}
+          initial="rest"
+          animate="rest"
+          whileHover="hover"
+          whileTap="hover"
         >
-          <FaLinkedin />
-        </a>
-        <a
+          <motion.span
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 text-gray-300 bg-black/20"
+            style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
+            variants={coinVariants}
+            transition={coinTransition}
+          >
+            <FaLinkedin />
+          </motion.span>
+        </motion.a>
+        <motion.a
           href="https://github.com/iChan26"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-yellow-400 transition-colors duration-200"
+          aria-label="GitHub"
+          className="flex h-10 w-10 items-center justify-center"
+          style={{ perspective: 800 }}
+          initial="rest"
+          animate="rest"
+          whileHover="hover"
+          whileTap="hover"
         >
-          <FaGithub />
-        </a>
+          <motion.span
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 text-gray-300 bg-black/20"
+            style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
+            variants={coinVariants}
+            transition={coinTransition}
+          >
+            <FaGithub />
+          </motion.span>
+        </motion.a>
       </div>
     </div>
   </div>
