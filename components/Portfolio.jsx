@@ -162,6 +162,22 @@ const toolIcons = {
 /* ---------- projects (copied from your list) ---------- */
 const allProjects = [
   {
+    title: "Zen Diamond UK",
+    image: "/img/Web Development/zen-uk.webp",
+    description: "Luxury and Jewelry Store",
+    category: "Web Development",
+    viewLink: "https://zen-diamond.co.uk/",
+    tools: ["wordpress", "elementor", "woocommerce"],
+  },
+   {
+    title: "QCDryBulk",
+    image: "/img/Web Development/qc-dry-bulk.webp",
+    description: "Efficient Bulk Freight &amp; Dry Bulk Transportation",
+    category: "Web Development",
+    viewLink: "https://qcdrybulk.com/",
+    tools: ["wordpress", "elementor", "php"],
+  },
+  {
     title: "Reedemer Hospice",
     image: "/img/Web Development/Redeemer Hospice.webp",
     description: "Reedemer Hospice – Web Development",
