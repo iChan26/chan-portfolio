@@ -161,6 +161,14 @@ const toolIcons = {
 
 /* ---------- projects (copied from your list) ---------- */
 const allProjects = [
+   {
+    title: "Original Kettle Corn",
+    image: "/img/Web Development/kettlecorn.webp",
+    description: "Popcorns and Fundraiser Store",
+    category: "Web Development",
+    viewLink: "https://kettlecornmaker.com/",
+    tools: ["shopify", "Liquid", "html", "javascript"],
+  },
   {
     title: "Zen Diamond UK",
     image: "/img/Web Development/zen-uk.webp",

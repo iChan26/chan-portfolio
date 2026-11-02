@@ -3,23 +3,6 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
 
-/**
- * FeaturedSection.jsx
- *
- * Make sure the following assets exist in /public:
- * - /img/Web Development/Redeemer Hospice.webp
- * - /img/Web Development/WeBuilt.webp
- * - /img/Web Development/The Shift Method™.webp
- * - /svg/wordpress.svg
- * - /svg/elementor.svg
- * - /svg/gohighlevel.svg
- * - /svg/html.svg
- * - /svg/shopify.svg
- * - /svg/liquid.svg
- *
- * Usage: <FeaturedSection />
- */
-
 const floatY = keyframes`
   0%   { transform: translateY(-6%); }
   50%  { transform: translateY(6%);  }
@@ -62,19 +45,19 @@ export default function FeaturedSection() {
       viewLink: "https://www.bordersleep.com/",
     },
     {
-      image: "/img/Web Development/Sals3.webp",
-      title: "SALS3",
-      description: "Lifestyle Store",
-      tools: ["/svg/wordpress.svg", "/svg/Elementor.svg",  "/svg/html.svg", "/svg/css-3.svg", "/svg/js.svg"],
+      image: "/img/Web Development/kettlecorn.webp",
+      title: "Original Kettle Corn",
+      description: "Popcorns and Fundraiser Store",
+      tools: ["/svg/Shopify.svg", "/svg/liquid.svg", "/svg/html.svg", "/svg/css-3.svg", "/svg/js.svg"],
       viewLink:
-        "https://sals3.com/",
+        "https://kettlecornmaker.com/",
     },
     {
-      image: "/img/Web Development/zen-diamond.webp",
-      title: "Zen Diamond - US",
-      description: "Luxury and Jewelry Store",
+      image: "/img/Web Development/fullfatskin.webp",
+      title: "FullFat Skincare",
+      description: "FULLFAT Grooming Co",
       tools: ["/svg/Shopify.svg", "/svg/liquid.svg", "/svg/html.svg", "/svg/css-3.svg", "/svg/js.svg"],
-      viewLink: "https://us.zendiamond.com/",
+      viewLink: "https://fullfatskinco.com/",
     },
   ];
 
