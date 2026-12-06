@@ -15,7 +15,7 @@
 * {
   cursor: none !important;
 }
-
+header { display:none !important;}
 /* Allow specific elements to trigger hover cursor */
 .cursor-hover {
   cursor: none !important;
