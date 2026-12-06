@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -27,8 +28,6 @@ import {
 } from "react-icons/si";
 import { FiLayers } from "react-icons/fi";
 
-
-/* ---------- toolIcons (kept from your list) ---------- */
 const toolIcons = {
   nextjs: <SiNextdotjs className="text-lg" title="Next.js" />,
   react: <SiReact className="text-lg" title="React" />,
@@ -159,9 +158,8 @@ const toolIcons = {
   ),
 };
 
-/* ---------- projects (copied from your list) ---------- */
 const allProjects = [
-   {
+  {
     title: "Original Kettle Corn",
     image: "/img/Web Development/kettlecorn.webp",
     description: "Popcorns and Fundraiser Store",
@@ -177,7 +175,7 @@ const allProjects = [
     viewLink: "https://zen-diamond.co.uk/",
     tools: ["wordpress", "elementor", "woocommerce"],
   },
-   {
+  {
     title: "QCDryBulk",
     image: "/img/Web Development/qc-dry-bulk.webp",
     description: "Efficient Bulk Freight &amp; Dry Bulk Transportation",
@@ -273,7 +271,7 @@ const allProjects = [
     viewLink: "/img/Digital Marketing/Dental Billing Poster 1.webp",
     tools: ["canva", "photoshop"],
   },
-   {
+  {
     title: "Rico Rico",
     image: "/img/Web Development/ricorico.webp",
     description: "Authentic Mexican Dried Peppers & Chile Powders",
@@ -483,10 +481,17 @@ const allProjects = [
   },
 ];
 
-/* ---------- categories ---------- */
 const categories = ["All", "Graphic Designs", "Web Development", "SEO Works", "Digital Marketing"];
 
-/* ---------- helper: compact page range with ellipsis ---------- */
+const imageScrollAnimations = [
+  { keyframes: ["0%", "-15%"], duration: 18, ease: "linear" },
+  { keyframes: ["-15%", "0%"], duration: 20, ease: "easeInOut" },
+  { keyframes: ["0%", "-7%", "-18%"], duration: 22, ease: "linear" },
+  { keyframes: ["-18%", "-8%", "0%"], duration: 19, ease: "easeInOut" },
+  { keyframes: ["0%", "-13%", "-5%", "-17%"], duration: 24, ease: "linear" },
+  { keyframes: ["-17%", "-4%", "-12%", "0%"], duration: 21, ease: "easeInOut" },
+];
+
 function getPageRange(page, total, maxButtons = 5) {
   if (total <= maxButtons) return Array.from({ length: total }, (_, i) => i + 1);
   const half = Math.floor(maxButtons / 2);
@@ -511,7 +516,6 @@ function getPageRange(page, total, maxButtons = 5) {
   return range;
 }
 
-/* ---------- PortfolioSection component ---------- */
 export default function PortfolioSection({ itemsPerPage = 6 }) {
   const [projects, setProjects] = useState(allProjects);
   const [loading, setLoading] = useState(false);
@@ -520,8 +524,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-
-  // Try to fetch live portfolio data (non-blocking). If it fails, we'll keep local data.
   useEffect(() => {
     let mounted = true;
     async function fetchLive() {
@@ -537,7 +539,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
           setIsLive(true);
         }
       } catch (err) {
-        // fallback try sample endpoint
         try {
           const res2 = await fetch("/api/portfolio?sample=true");
           if (res2.ok) {
@@ -562,23 +563,15 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
       mounted = false;
     };
   }, []);
-
-  // Filtered projects
   const filtered = useMemo(() => {
     if (activeCategory === "All") return projects;
     return projects.filter((p) => p.category === activeCategory);
   }, [projects, activeCategory]);
-
-  // pagination
   const totalItems = filtered.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
-
-  // Reset to page 1 when category changes
   useEffect(() => {
     setCurrentPage(1);
   }, [activeCategory]);
-
-  // clamp currentPage
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
     if (currentPage < 1) setCurrentPage(1);
@@ -586,8 +579,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
 
   const start = (currentPage - 1) * itemsPerPage;
   const pageItems = filtered.slice(start, start + itemsPerPage);
-
-  // Motion variants
   const gridVariants = {
     hidden: {},
     show: { transition: { staggerChildren: 0.06 } },
@@ -596,12 +587,10 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
     hidden: { opacity: 0, y: 16, scale: 0.98 },
     show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: "easeOut" } },
   };
-
-  // render
   return (
     <section id="portfolio" className="bg-[#0d0c0c] py-20 px-4 sm:px-6">
       <div className="max-w-screen-xl mx-auto text-center">
-        {/* Heading */}
+
         <motion.h2
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -612,23 +601,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
           <span className="text-yellow-500">Portfolio</span>
         </motion.h2>
 
-        {/* Live status 
-        <div className="flex items-center justify-center gap-3 mb-6">
-          {loading ? (
-            <div className="text-xs text-slate-300">Loading projects…</div>
-          ) : isLive ? (
-            <div className="inline-flex items-center gap-2 text-xs bg-green-700/20 px-3 py-1 rounded-full border border-green-600 text-green-200">
-              Live
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            </div>
-          ) : liveError ? (
-            <div className="text-xs text-rose-400">Live fetch failed</div>
-          ) : (
-            <div className="text-xs text-slate-400">Using local projects</div>
-          )}
-        </div> */}
-
-        {/* Category Tabs */}
         <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 text-xs sm:text-base font-semibold">
           {categories.map((c) => (
             <button
@@ -646,7 +618,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
           ))}
         </div>
 
-        {/* Grid */}
 <AnimatePresence mode="wait">
   <motion.div
     key={`${activeCategory}-${currentPage}`}
@@ -665,33 +636,32 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
         aria-label={project.title}
       >
         <div className="relative z-10 h-[250px] sm:h-[300px] md:h-[350px] overflow-hidden">
-          <motion.div
-            className="w-full h-full"
-            animate={{ y: [12, -12, 12] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: index * 0.15,
-            }}
-          >
+          <div className="w-full h-full">
             {project.video ? (
               <video
                 src={project.video}
-                className="w-full h-full object-cover transition duration-300"
+                className="block w-full h-full object-cover transition duration-300"
                 autoPlay
                 loop
                 muted
                 playsInline
               />
             ) : (
-              <img
+              <motion.img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition duration-300"
+                className="block w-full h-[130%] object-cover transition duration-300"
+                animate={{ y: imageScrollAnimations[index % imageScrollAnimations.length].keyframes }}
+                transition={{
+                  duration: imageScrollAnimations[index % imageScrollAnimations.length].duration,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  ease: imageScrollAnimations[index % imageScrollAnimations.length].ease,
+                  delay: index * 0.2,
+                }}
               />
             )}
-          </motion.div>
+          </div>
 
           <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-opacity duration-300 z-10" />
 
@@ -742,17 +712,14 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
   </motion.div>
 </AnimatePresence>
 
-        {/* Empty state */}
         {filtered.length === 0 && (
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }} className="text-gray-400 mt-6 text-center">
             No projects found in this category.
           </motion.p>
         )}
 
-      {/* Pagination */}
 <div className="mt-12 flex flex-col gap-4">
 
-  {/* Info */}
   <div className="text-center sm:text-left text-sm text-slate-400">
     Showing{" "}
     <span className="text-white">
@@ -761,15 +728,13 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
     of <span className="text-white">{totalItems}</span> projects
   </div>
 
-  {/* Controls */}
   <nav
     aria-label="Pagination"
     className="flex flex-col sm:flex-row items-center justify-between gap-4"
   >
-    {/* Left buttons */}
+
     <div className="flex items-center gap-2">
 
-      {/* First */}
       <button
         onClick={() => setCurrentPage(1)}
         disabled={currentPage === 1}
@@ -778,7 +743,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
         « First
       </button>
 
-      {/* Prev */}
       <button
         onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
         disabled={currentPage === 1}
@@ -788,7 +752,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
       </button>
     </div>
 
-    {/* Numbered Pages – Mobile scrollable pills */}
     <div className="flex overflow-x-auto scrollbar-hide sm:overflow-visible sm:flex-wrap gap-2 px-2 py-1 rounded-xl bg-white/5 backdrop-blur-md border border-white/10">
       {getPageRange(currentPage, totalPages, 5).map((pg, i) =>
         pg === "..." ? (
@@ -813,9 +776,8 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
       )}
     </div>
 
-    {/* Right buttons */}
     <div className="flex items-center gap-2">
-      {/* Next */}
+
       <button
         onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
         disabled={currentPage === totalPages}
@@ -824,7 +786,6 @@ export default function PortfolioSection({ itemsPerPage = 6 }) {
         Next ›
       </button>
 
-      {/* Last */}
       <button
         onClick={() => setCurrentPage(totalPages)}
         disabled={currentPage === totalPages}

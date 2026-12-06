@@ -1,4 +1,3 @@
-// ✅ Imports
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaChevronDown } from "react-icons/fa";
@@ -15,28 +14,22 @@ export default function ChatWidget() {
       text: "👋 Hey! I'm iChan, Christian's AI assistant. Whether you want to work together, have a project in mind, or just have a question, enter your Gmail below and I'll help you reach him.",
     },
   ]);
-
-  // --- Animation Controls ---
   const [showChatButton, setShowChatButton] = useState(false);
   const [showDialog, setShowDialog] = useState(false);
 
-  // ✅ Appear + loop dialog every 7s
   useEffect(() => {
     let loopInterval;
-
-    // Delay the chatbot launcher for 7 seconds after page load
     const showBtnTimer = setTimeout(() => setShowChatButton(true), 7000);
 
     const loopDialog = () => {
       setShowDialog(true);
-      setTimeout(() => setShowDialog(false), 3700); // visible duration
+      setTimeout(() => setShowDialog(false), 3700);
     };
 
-    // Start the initial dialog with the launcher, then loop every 7 seconds
     const startTimer = setTimeout(() => {
       loopDialog();
-      loopInterval = setInterval(loopDialog, 7000);
-    }, 7000);
+      loopInterval = setInterval(loopDialog, 30000);
+    }, 30000);
 
     return () => {
       clearTimeout(showBtnTimer);
@@ -122,7 +115,6 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* ✨ Floating Button + Dialog */}
       <AnimatePresence>
         {showChatButton && (
           <motion.div
@@ -135,21 +127,19 @@ export default function ChatWidget() {
             }}
             className="ichan-chat-launcher fixed right-4 md:right-6 z-[9999] flex flex-col items-end gap-2.5"
           >
-            {/* 💬 Repeating Slide-up Dialog with iChan Avatar (Clickable) */}
             <AnimatePresence>
               {showDialog && !isOpen && (
                 <motion.div
                   onClick={() => {
                     setIsOpen(true);
                     setShowDialog(false);
-                  }} // ✅ Opens chat modal
+                  }}
                   initial={{ opacity: 0, y: 14, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.97 }}
                   transition={{ duration: 0.28, ease: "easeOut" }}
                   className="mb-1 flex max-w-[min(290px,calc(100vw-5.5rem))] cursor-pointer items-center gap-3 rounded-2xl border border-white/10 bg-[rgba(29,29,29,0.94)] px-3.5 py-3 text-sm text-white shadow-[0_16px_45px_rgba(0,0,0,0.38)] backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-yellow-400/40 hover:shadow-[0_18px_50px_rgba(0,0,0,0.48)]"
                 >
-                  {/* 👩 iChan Avatar */}
                   <div className="relative flex-shrink-0">
                     <img
                       src="/img/chatbot-profile.gif"
@@ -159,7 +149,6 @@ export default function ChatWidget() {
                     <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#1d1d1d] bg-emerald-400" />
                   </div>
 
-                  {/* Text */}
                   <div className="min-w-0">
                     <p className="truncate font-semibold leading-tight text-white">
                       Hey! 👋 Wanna reach Christian?
@@ -172,7 +161,6 @@ export default function ChatWidget() {
               )}
             </AnimatePresence>
 
-            {/* 🟡 Animated Chat Button */}
             <motion.button
               type="button"
               aria-label={isOpen ? "Close chat" : "Open chat"}
@@ -206,7 +194,6 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* 💬 Chat Box */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -216,7 +203,6 @@ export default function ChatWidget() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="ichan-chat-panel fixed left-3 right-3 z-[9998] flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[rgb(29_29_29)] text-sm shadow-[0_24px_80px_rgba(0,0,0,0.55)] sm:left-auto sm:right-6 sm:w-[390px] sm:rounded-[26px] md:w-[410px]"
           >
-            {/* Header */}
             <div className="relative flex flex-shrink-0 items-center justify-between border-b border-white/[0.08] bg-[linear-gradient(135deg,rgba(251,191,36,0.10),rgba(29,29,29,0.96)_52%)] px-4 py-3.5 text-white sm:px-5 sm:py-4">
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-yellow-400/70 to-transparent" />
               <div className="flex min-w-0 items-center gap-3">
@@ -250,7 +236,6 @@ export default function ChatWidget() {
               </button>
             </div>
 
-            {/* Messages */}
             <div
               ref={chatRef}
               className="ichan-chat-scroll min-h-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto bg-[rgb(29_29_29)] px-3.5 py-4 sm:px-4 sm:py-5"
@@ -306,7 +291,6 @@ export default function ChatWidget() {
               )}
             </div>
 
-            {/* Input Area */}
             <div className="flex flex-shrink-0 flex-col gap-2 border-t border-white/[0.08] bg-[#1d1d1d] px-3 py-3 sm:px-4 sm:py-3.5">
               {!emailSubmitted ? (
                 <div className="flex flex-col gap-2.5 rounded-2xl border border-white/[0.07] bg-[#242424] p-3 sm:p-3.5">
@@ -361,7 +345,6 @@ export default function ChatWidget() {
               )}
             </div>
 
-            {/* Footer */}
             <div className="flex flex-shrink-0 items-center justify-center border-t border-white/[0.06] bg-[#1a1a1a] px-4 py-2 text-[10px] text-white/30 sm:text-[11px]">
               <span className="flex items-center gap-1.5">
                 Powered by <span className="font-medium text-yellow-400/65 transition hover:text-yellow-300">formspree.io</span>
@@ -371,17 +354,16 @@ export default function ChatWidget() {
         )}
       </AnimatePresence>
 
-      {/* ✨ Chatbot positioning + gold neon scrollbar */}
       <style>{`
         .ichan-chat-launcher {
-          bottom: calc(7.25rem + env(safe-area-inset-bottom, 0px));
+          bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
         }
 
         .ichan-chat-panel {
-          bottom: calc(11.75rem + env(safe-area-inset-bottom, 0px));
+          bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
           height: min(
             620px,
-            calc(100dvh - 12.5rem - env(safe-area-inset-bottom, 0px))
+            calc(100dvh - 7.5rem - env(safe-area-inset-bottom, 0px))
           );
         }
 
@@ -428,7 +410,7 @@ export default function ChatWidget() {
           .ichan-chat-panel {
             height: min(
               620px,
-              calc(100vh - 12.5rem - env(safe-area-inset-bottom, 0px))
+              calc(100vh - 7.5rem - env(safe-area-inset-bottom, 0px))
             );
           }
         }

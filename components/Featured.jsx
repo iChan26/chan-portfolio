@@ -3,10 +3,21 @@
 import React from "react";
 import styled, { keyframes } from "styled-components";
 
-const floatY = keyframes`
-  0%   { transform: translateY(-6%); }
-  50%  { transform: translateY(6%);  }
-  100% { transform: translateY(-6%); }
+const scrollBorder = keyframes`
+  0% { transform: translate3d(0, 0, 0) scale(1.03); }
+  100% { transform: translate3d(0, -22%, 0) scale(1.03); }
+`;
+
+const scrollKettle = keyframes`
+  0% { transform: translate3d(0, -22%, 0) scale(1.06); }
+  100% { transform: translate3d(0, 0, 0) scale(1.06); }
+`;
+
+const scrollFullfat = keyframes`
+  0% { transform: translate3d(0, 0, 0) scale(1.04); }
+  35% { transform: translate3d(0, -8%, 0) scale(1.04); }
+  70% { transform: translate3d(0, -17%, 0) scale(1.04); }
+  100% { transform: translate3d(0, -23%, 0) scale(1.04); }
 `;
 
 const popZ = keyframes`
@@ -29,7 +40,6 @@ const liveIcon = keyframes`
   50% { transform: scale(1.08); }
 `;
 
-/* shimmer for title */
 const shine = keyframes`
   0% { transform: translateX(-140%) skewX(-20deg); }
   100% { transform: translateX(140%) skewX(-20deg); }
@@ -41,7 +51,7 @@ export default function FeaturedSection() {
       image: "/img/Web Development/Border Store.webp",
       title: "Border Sleep",
       description: "Medical Equipment Store",
-      tools: ["/svg/Shopify.svg", "/svg/liquid.svg", "/svg/html.svg", "/svg/css-3.svg", "/svg/js.svg"], 
+      tools: ["/svg/Shopify.svg", "/svg/liquid.svg", "/svg/html.svg", "/svg/css-3.svg", "/svg/js.svg"],
       viewLink: "https://www.bordersleep.com/",
     },
     {
@@ -95,7 +105,7 @@ export default function FeaturedSection() {
                 <div className="glass" />
 
                 <div className="media" aria-hidden>
-                  <img src={c.image} alt={c.title} className="media-img" />
+                  <img src={c.image} alt={c.title} className={`media-img media-img-${i}`} />
                 </div>
 
                 <div className="panel">
@@ -163,7 +173,6 @@ export default function FeaturedSection() {
   );
 }
 
-/* ========= Styled (gold & black, 3D visuals) ========= */
 const Section = styled.section`
   --gold: #d4af37;
   --gold-dark: #b8872a;
@@ -186,30 +195,84 @@ const Section = styled.section`
     margin: 0 auto;
   }
 
-  .header {
-    text-align: center;
-    margin-bottom: 28px;
+  &&& .wrap > .header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 50 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 auto 28px !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    text-align: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  .heading {
-    margin: 0;
-    font-weight: 900;
-    font-size: clamp(34px, 5vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+
+  &&& .wrap > .header > .heading {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff !important;
+    font-weight: 900 !important;
+    font-size: clamp(34px, 5vw, 48px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    background: none !important;
+    -webkit-text-fill-color: #fff !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
   }
-  .heading .muted {
-    color: #fff;
-    margin-right: 8px;
+
+  &&& .wrap > .header > .heading .muted {
+    display: inline !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    margin-right: 8px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  .heading .accent {
-    color: var(--gold);
+
+  &&& .wrap > .header > .heading .accent {
+    display: inline !important;
+    color: var(--gold) !important;
+    -webkit-text-fill-color: var(--gold) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
-  .lede {
-    margin-top: 8px;
-    margin-bottom: 0;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: clamp(16px, 2vw, 21px);
-    line-height: 1.5;
+
+  &&& .wrap > .header > .lede {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 8px 0 0 !important;
+    padding: 0 !important;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: clamp(16px, 2vw, 21px) !important;
+    font-weight: 400 !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    background: none !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.82) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
   }
 
   .grid {
@@ -233,7 +296,6 @@ const Section = styled.section`
     }
   }
 
-  /* ==== CARD SIZE ADJUSTMENT ==== */
   .parent {
     width: 100%;
     max-width: 390px;
@@ -256,7 +318,6 @@ const Section = styled.section`
     cursor: default;
   }
 
-  /* animated live-site indicator */
   .logo {
     position: absolute;
     right: 6px;
@@ -354,15 +415,30 @@ const Section = styled.section`
   }
 
   .media-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: translateY(-6%);
-    will-change: transform;
-    animation: ${floatY} 7.5s ease-in-out infinite;
-    filter: saturate(1.02) contrast(1.03);
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
+    width: 100%;
+    height: 130%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+    backface-visibility: hidden;
+    filter: saturate(1.02) contrast(1.03);
     pointer-events: none;
+  }
+
+  .media-img-0 {
+    animation: ${scrollBorder} 16s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  }
+
+  .media-img-1 {
+    animation: ${scrollKettle} 19s ease-in-out infinite alternate;
+  }
+
+  .media-img-2 {
+    animation: ${scrollFullfat} 22s linear infinite alternate;
   }
 
   .panel {
@@ -378,7 +454,6 @@ const Section = styled.section`
     gap: 8px;
   }
 
-  /* 3D stacked title */
   .title-3d {
     margin: 0;
     font-weight: 900;
@@ -415,7 +490,7 @@ const Section = styled.section`
     font-size: 15px;
     overflow: hidden;
   }
-  /* shimmer overlay that loops */
+
   .title-front::after {
     content: "";
     position: absolute;
@@ -443,13 +518,11 @@ const Section = styled.section`
     z-index: 10;
   }
 
-  /* subtle pulsing on hover focus for the front title (keeps text size same) */
   .parent:hover .title-front,
   .parent:focus-within .title-front {
     animation: ${popZ} 320ms ease forwards;
   }
 
-  /* PANEL BODY: glossy blurred effect */
   .panel-body {
     position: relative;
     min-width: 0;
@@ -459,12 +532,12 @@ const Section = styled.section`
     box-shadow: 0 8px 20px rgba(0,0,0,0.5);
     border: 1px solid rgba(255,255,255,0.05);
     overflow: hidden;
-    /* glassy blur */
+
     backdrop-filter: blur(10px) saturate(130%);
     -webkit-backdrop-filter: blur(10px) saturate(130%);
     z-index: 24;
   }
-  /* glossy highlight stripe */
+
   .panel-body::before {
     content: "";
     position: absolute;
@@ -479,7 +552,7 @@ const Section = styled.section`
     pointer-events: none;
     z-index: 0;
   }
-  /* subtle inner top gloss */
+
   .panel-body::after {
     content: "";
     position: absolute;
@@ -601,9 +674,8 @@ const Section = styled.section`
     .parent:hover .glass { transform: translate3d(0,0,30px); }
   }
 
-  /* responsive adjustments */
   @media (max-width: 520px) {
-    .header { margin-bottom: 24px; }
+    &&& .wrap > .header { margin-bottom: 24px !important; }
     .parent { max-width: 390px; height: clamp(400px, 112vw, 440px); }
     .title-front { padding: 8px 12px; font-size: 14px; }
     .panel { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
@@ -622,6 +694,9 @@ const Section = styled.section`
 
   @media (prefers-reduced-motion: reduce) {
     .media-img,
+    .media-img-0,
+    .media-img-1,
+    .media-img-2,
     .logo .circle,
     .logo .logo-svg,
     .live-dot,

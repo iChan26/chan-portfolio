@@ -8,6 +8,7 @@ import 'slick-carousel/slick/slick-theme.css';
 
 import Header from "../components/Header";
 import ChatWidget from "../components/ChatWidget";
+import WhatsappWidget from "../components/WhatsappWidget";
 import Cursor from "../components/Cursor";
 import Head from "next/head";
 
@@ -20,9 +21,10 @@ export default function App({ Component, pageProps }) {
           rel="stylesheet"
         />
       </Head>
-      <Header />
+    {/*  <Header /> */}
       <Component {...pageProps} />
       <ChatWidget />
+      <WhatsappWidget />
       <Cursor />
     </>
   );

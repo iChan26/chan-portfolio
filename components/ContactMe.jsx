@@ -35,7 +35,7 @@ const ContactMe = () => {
         <div className="flex items-center justify-between mb-3">
           <FaWhatsapp className="text-green-400 text-2xl" />
           <button
-            onClick={() => handleCopy('+63 921 044 8930', 'phone')}
+            onClick={() => handleCopy('+63 992 670 4874', 'phone')}
             className="text-xs text-gray-400 hover:text-green-400 transition"
           >
             {copiedField === 'phone' ? <FaCheck /> : <FaCopy />}

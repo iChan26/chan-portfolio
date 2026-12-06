@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { FaWhatsapp, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
 
@@ -139,6 +138,64 @@ export default function Hero() {
 
     return () => observer.disconnect();
   }, []);
+
+  const handleWhatsAppClick = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const number = "639926704874";
+    const message = "Hello Christian, I would like to enquire about your services.";
+    const encodedMessage = encodeURIComponent(message);
+    const appUrl = `whatsapp://send?phone=${number}&text=${encodedMessage}`;
+    const webUrl = `https://web.whatsapp.com/send?phone=${number}&text=${encodedMessage}`;
+
+    let appOpened = false;
+    let fallbackTimer;
+
+    const cleanup = () => {
+      window.clearTimeout(fallbackTimer);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("blur", handleBlur);
+    };
+
+    const markAppOpened = () => {
+      appOpened = true;
+      cleanup();
+    };
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        markAppOpened();
+      }
+    };
+
+    const handleBlur = () => {
+      markAppOpened();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("blur", handleBlur, { once: true });
+
+    fallbackTimer = window.setTimeout(() => {
+      cleanup();
+
+      if (!appOpened && document.visibilityState !== "hidden") {
+        window.location.href = webUrl;
+      }
+    }, 1800);
+
+    window.location.href = appUrl;
+  };
 
   return (
     <section
@@ -281,7 +338,7 @@ export default function Hero() {
 
           <div className="flex gap-6 mt-6 justify-center md:justify-start hero-enter hero-enter-4">
             {[
-              { Icon: FaWhatsapp, link: "https://wa.me/639210448930" },
+              { Icon: FaWhatsapp, link: "https://web.whatsapp.com/send?phone=639926704874&text=Hello%20Christian%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." },
               { Icon: FaEnvelope, link: "mailto:penaleschristian45@gmail.com" },
               { Icon: FaLinkedin, link: "https://www.linkedin.com/in/christian-penales-35aa98346" },
               { Icon: FaGithub, link: "https://github.com/iChan26" },
@@ -289,12 +346,13 @@ export default function Hero() {
               <a
                 key={idx}
                 href={link}
+                onClick={Icon === FaWhatsapp ? handleWhatsAppClick : undefined}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative group w-10 h-5 sm:h-6 overflow-hidden border-b-2 border-white hover:border-yellow-400"
+                className="relative group flex h-10 w-10 items-center justify-center overflow-visible border-0 sm:h-6 sm:overflow-hidden sm:border-b-2 sm:border-white sm:hover:border-yellow-400"
               >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-out">
-                  <Icon className="text-white group-hover:text-yellow-400 text-xl" />
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 sm:top-0 sm:translate-y-2 sm:transition-transform sm:duration-300 sm:ease-out sm:group-hover:translate-y-0">
+                  <Icon className="text-white text-xl sm:group-hover:text-yellow-400 sm:transition-colors" />
                 </div>
               </a>
             ))}

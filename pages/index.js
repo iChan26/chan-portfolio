@@ -47,7 +47,7 @@ export default function Home() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <Header />
+         {/* <Header />*/}
           <Hero />
           <About />
           <Resume />
